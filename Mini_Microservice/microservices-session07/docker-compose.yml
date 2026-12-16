@@ -8,8 +8,6 @@ services:
       POSTGRES_DB: product_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_URL: jdbc:postgresql://product-db:5432/product_db
-      EUREKA_URL: http://eureka-service:8761/eureka/
     networks:
       - microservices-net
     volumes:
@@ -48,7 +46,8 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - JAVA_OPTS=-Xms128m -Xmx256m
+      JAVA_OPTS: "-Xms128m -Xmx256m"
+      EUREKA_URL: "http://eureka-service:8761/eureka/"
     depends_on:
       eureka-service:
         condition: service_healthy
@@ -64,7 +63,11 @@ services:
     ports:
       - "8086:8086"
     environment:
-      - JAVA_OPTS=-Xms128m -Xmx256m
+      JAVA_OPTS: "-Xms128m -Xmx256m"
+      POSTGRES_URL: "jdbc:postgresql://product-db:5432/product_db"
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+      EUREKA_URL: "http://eureka-service:8761/eureka/"
     depends_on:
       product-db:
         condition: service_healthy
